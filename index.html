@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20 Operaciones Combinadas — Potencias y Raíces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=STIX+Two+Math&family=STIX+Two+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf6e3;
+    --bg-soft: #f5ecd0;
+    --ink: #1a1814;
+    --ink-soft: #5a544a;
+    --accent: #d64933;
+    --accent-soft: #f1bfa0;
+    --success: #2d6a4f;
+    --success-soft: #b7e4c7;
+    --error: #b00020;
+    --error-soft: #f4c2c2;
+    --paper: #fffaee;
+    --border: #1a1814;
+    --shadow: 6px 6px 0 var(--ink);
+    --shadow-sm: 3px 3px 0 var(--ink);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Fraunces', Georgia, serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(214, 73, 51, 0.06) 0%, transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(45, 106, 79, 0.06) 0%, transparent 40%);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    line-height: 1.5;
+  }
+
+  .container { max-width: 980px; margin: 0 auto; }
+
+  header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  h1 em { font-style: italic; color: var(--accent); }
+
+  .subtitle {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin-top: 0.75rem;
+    font-style: italic;
+  }
+
+  .section {
+    background: var(--paper);
+    border: 2.5px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 3rem;
+    padding: 2rem;
+    border-radius: 4px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px dashed var(--ink);
+  }
+
+  .section-number {
+    font-family: 'STIX Two Text', serif;
+    font-size: 0.85rem;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 0.25rem 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .legend {
+    background: var(--bg-soft);
+    border: 2px solid var(--ink);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .legend strong { font-weight: 700; color: var(--accent); }
+
+  .legend ol {
+    margin: 0.6rem 0 0 1.5rem;
+    padding: 0;
+  }
+
+  .legend li {
+    margin: 0.25rem 0;
+  }
+
+  /* MathML — uso de STIX Two Math */
+  math {
+    font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', serif;
+    font-size: 1.1em;
+  }
+
+  .math-inline {
+    display: inline-block;
+    background: var(--paper);
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--ink);
+    font-family: 'STIX Two Math', 'Cambria Math', serif;
+  }
+
+  .legend .math-inline math {
+    font-size: 1em;
+  }
+
+  .exercise {
+    background: var(--bg);
+    border: 2px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto auto;
+    gap: 1rem;
+    align-items: center;
+    transition: transform 0.15s ease;
+  }
+
+  .exercise:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ex-number {
+    font-family: 'STIX Two Text', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 2.5rem;
+  }
+
+  .ex-question {
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .ex-question math {
+    font-size: 1em;
+  }
+
+  .ex-input {
+    font-family: 'STIX Two Text', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    width: 90px;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+
+  .ex-input:focus {
+    outline: none;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    transform: translate(-2px, -2px);
+  }
+
+  .ex-btn {
+    font-family: 'STIX Two Text', serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.55rem 0.9rem;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.12s ease;
+    white-space: nowrap;
+  }
+
+  .ex-btn:hover {
+    background: var(--ink);
+    color: var(--bg);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ex-btn.check { background: var(--accent); color: white; border-color: var(--ink); }
+  .ex-btn.check:hover { background: var(--ink); color: var(--accent); }
+
+  .feedback {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+    padding: 0;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+
+  .feedback.show {
+    max-height: 2500px;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--ink);
+  }
+
+  .feedback.correct { background: var(--success-soft); border-left-color: var(--success); }
+  .feedback.incorrect { background: var(--error-soft); border-left-color: var(--error); }
+  .feedback.solution { background: var(--accent-soft); border-left-color: var(--accent); }
+
+  .feedback-title {
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .feedback-body {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .feedback-body .step {
+    margin: 0.5rem 0;
+    padding-left: 1rem;
+    border-left: 2px solid rgba(0,0,0,0.2);
+  }
+
+  .feedback-body .math-inline {
+    background: rgba(0,0,0,0.08);
+    padding: 0.1rem 0.4rem;
+    border: none;
+    font-size: 1.05em;
+  }
+
+  .feedback-body strong { font-weight: 700; }
+
+  .progress {
+    background: var(--bg-soft);
+    border: 2px solid var(--ink);
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 2rem;
+    font-family: 'STIX Two Text', serif;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .progress strong {
+    font-size: 1.15rem;
+    color: var(--accent);
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 720px) {
+    .exercise {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "num num"
+        "q q"
+        "input input"
+        "check sol";
+      gap: 0.6rem;
+    }
+    .ex-number { grid-area: num; }
+    .ex-question { grid-area: q; font-size: 1.4rem; }
+    .ex-input { grid-area: input; width: 100%; }
+    .ex-btn.check { grid-area: check; }
+    .ex-btn.solution { grid-area: sol; }
+    .section { padding: 1.25rem; }
+    h1 { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>20 ejercicios <em>combinados</em><br>de potencias y raíces</h1>
+    <p class="subtitle">Tres términos por ejercicio. Resolvé respetando el orden de las operaciones.</p>
+  </header>
+
+  <div class="legend">
+    <strong>Recordá el orden de las operaciones:</strong>
+    <ol>
+      <li>Primero lo que está entre <strong>paréntesis</strong>.</li>
+      <li>Después <strong>potencias y raíces</strong>.</li>
+      <li>Después <strong>multiplicaciones y divisiones</strong> (×, ÷).</li>
+      <li>Por último <strong>sumas y restas</strong> (+, −).</li>
+    </ol>
+    <p style="margin-top:0.75rem;">
+      <strong>Atención:</strong> mirá bien hasta dónde llega cada raíz o potencia. Una raíz puede afectar
+      solo un número (<span class="math-inline"><math><msqrt><mn>9</mn></msqrt></math></span>)
+      o toda una expresión (<span class="math-inline"><math><msqrt><mrow><mn>10</mn><mo>+</mo><mn>6</mn></mrow></msqrt></math></span>).
+    </p>
+  </div>
+
+  <div class="progress">
+    <span>Progreso: <strong id="correct-count">0</strong> / 20 correctos</span>
+    <span id="encouragement">¡Empezá cuando quieras! 💪</span>
+  </div>
+
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">★</span>
+      <h2 class="section-title">Operaciones combinadas</h2>
+    </div>
+    <div id="ejercicios-list"></div>
+  </section>
+
+  <footer>
+    ✦ Cada error te enseña algo nuevo. ¡Seguí practicando! ✦
+  </footer>
+
+</div>
+
+<script>
+// ============================================
+// 20 EJERCICIOS COMBINADOS — MathML nativo
+// ============================================
+
+const ejercicios = [
+  {
+    // (2+3)² − √16 + 5
+    q: `<math><msup><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><msqrt><mn>16</mn></msqrt><mo>+</mo><mn>5</mn></math>`,
+    a: 26,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos el paréntesis. <span class="math-inline"><math><mo>(</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>)</mo><mo>=</mo><mn>5</mn></math></span>`,
+      `<strong>Paso 2:</strong> Resolvemos la potencia. <span class="math-inline"><math><msup><mn>5</mn><mn>2</mn></msup><mo>=</mo><mn>25</mn></math></span>`,
+      `<strong>Paso 3:</strong> Resolvemos la raíz. <span class="math-inline"><math><msqrt><mn>16</mn></msqrt><mo>=</mo><mn>4</mn></math></span> (porque 4 × 4 = 16)`,
+      `<strong>Paso 4:</strong> Queda 25 − 4 + 5 = 21 + 5 = <strong>26</strong>`
+    ]
+  },
+  {
+    // 2³ + √9 · 2 − 5
+    q: `<math><msup><mn>2</mn><mn>3</mn></msup><mo>+</mo><msqrt><mn>9</mn></msqrt><mo>·</mo><mn>2</mn><mo>−</mo><mn>5</mn></math>`,
+    a: 9,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos la potencia. <span class="math-inline"><math><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></math></span>`,
+      `<strong>Paso 2:</strong> Resolvemos la raíz. <span class="math-inline"><math><msqrt><mn>9</mn></msqrt><mo>=</mo><mn>3</mn></math></span>`,
+      `<strong>Paso 3:</strong> Resolvemos la multiplicación. 3 · 2 = 6`,
+      `<strong>Paso 4:</strong> Queda 8 + 6 − 5 = 14 − 5 = <strong>9</strong>`
+    ]
+  },
+  {
+    // ∛(2+6) · 3 + 2² − 4
+    q: `<math><mroot><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mn>6</mn><mo>)</mo></mrow><mn>3</mn></mroot><mo>·</mo><mn>3</mn><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo>−</mo><mn>4</mn></math>`,
+    a: 6,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos el paréntesis dentro de la raíz. (2+6) = 8`,
+      `<strong>Paso 2:</strong> Resolvemos la raíz cúbica. <span class="math-inline"><math><mroot><mn>8</mn><mn>3</mn></mroot><mo>=</mo><mn>2</mn></math></span> (porque 2 × 2 × 2 = 8)`,
+      `<strong>Paso 3:</strong> Resolvemos la potencia. 2² = 4`,
+      `<strong>Paso 4:</strong> Resolvemos la multiplicación. 2 · 3 = 6`,
+      `<strong>Paso 5:</strong> Queda 6 + 4 − 4 = <strong>6</strong>`
+    ]
+  },
+  {
+    // 7⁰ + √25 · 3 + 4
+    q: `<math><msup><mn>7</mn><mn>0</mn></msup><mo>+</mo><msqrt><mn>25</mn></msqrt><mo>·</mo><mn>3</mn><mo>+</mo><mn>4</mn></math>`,
+    a: 20,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos la potencia. <span class="math-inline"><math><msup><mn>7</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></math></span> (¡todo número elevado a 0 da 1!)`,
+      `<strong>Paso 2:</strong> Resolvemos la raíz. <span class="math-inline"><math><msqrt><mn>25</mn></msqrt><mo>=</mo><mn>5</mn></math></span>`,
+      `<strong>Paso 3:</strong> Resolvemos la multiplicación. 5 · 3 = 15`,
+      `<strong>Paso 4:</strong> Queda 1 + 15 + 4 = <strong>20</strong>`
+    ]
+  },
+  {
+    // 3² · 2 − √36 + 1
+    q: `<math><msup><mn>3</mn><mn>2</mn></msup><mo>·</mo><mn>2</mn><mo>−</mo><msqrt><mn>36</mn></msqrt><mo>+</mo><mn>1</mn></math>`,
+    a: 13,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos la potencia. 3² = 9`,
+      `<strong>Paso 2:</strong> Resolvemos la raíz. <span class="math-inline"><math><msqrt><mn>36</mn></msqrt><mo>=</mo><mn>6</mn></math></span>`,
+      `<strong>Paso 3:</strong> Resolvemos la multiplicación. 9 · 2 = 18`,
+      `<strong>Paso 4:</strong> Queda 18 − 6 + 1 = 12 + 1 = <strong>13</strong>`
+    ]
+  },
+  {
+    // √(10+6) + 2 · 3 − 4
+    q: `<math><msqrt><mrow><mn>10</mn><mo>+</mo><mn>6</mn></mrow></msqrt><mo>+</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>−</mo><mn>4</mn></math>`,
+    a: 6,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos lo que está bajo la raíz. 10 + 6 = 16`,
+      `<strong>Paso 2:</strong> Resolvemos la raíz. <span class="math-inline"><math><msqrt><mn>16</mn></msqrt><mo>=</mo><mn>4</mn></math></span>`,
+      `<strong>Paso 3:</strong> Resolvemos la multiplicación. 2 · 3 = 6`,
+      `<strong>Paso 4:</strong> Queda 4 + 6 − 4 = <strong>6</strong>`
+    ]
+  },
+  {
+    // (1+2)² − ∛27 + 6
+    q: `<math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mroot><mn>27</mn><mn>3</mn></mroot><mo>+</mo><mn>6</mn></math>`,
+    a: 12,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos el paréntesis. (1+2) = 3`,
+      `<strong>Paso 2:</strong> Resolvemos la potencia. 3² = 9`,
+      `<strong>Paso 3:</strong> Resolvemos la raíz cúbica. <span class="math-inline"><math><mroot><mn>27</mn><mn>3</mn></mroot><mo>=</mo><mn>3</mn></math></span> (porque 3 × 3 × 3 = 27)`,
+      `<strong>Paso 4:</strong> Queda 9 − 3 + 6 = <strong>12</strong>`
+    ]
+  },
+  {
+    // 4² − √4 · 3 + 2
+    q: `<math><msup><mn>4</mn><mn>2</mn></msup><mo>−</mo><msqrt><mn>4</mn></msqrt><mo>·</mo><mn>3</mn><mo>+</mo><mn>2</mn></math>`,
+    a: 12,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos la potencia. 4² = 16`,
+      `<strong>Paso 2:</strong> Resolvemos la raíz. <span class="math-inline"><math><msqrt><mn>4</mn></msqrt><mo>=</mo><mn>2</mn></math></span>`,
+      `<strong>Paso 3:</strong> Resolvemos la multiplicación (¡va antes que la resta!). 2 · 3 = 6`,
+      `<strong>Paso 4:</strong> Queda 16 − 6 + 2 = <strong>12</strong>`
+    ]
+  },
+  {
+    // 12¹ − √(5+4) + 1
+    q: `<math><msup><mn>12</mn><mn>1</mn></msup><mo>−</mo><msqrt><mrow><mn>5</mn><mo>+</mo><mn>4</mn></mrow></msqrt><mo>+</mo><mn>1</mn></math>`,
+    a: 10,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos la potencia. <span class="math-inline"><math><msup><mn>12</mn><mn>1</mn></msup><mo>=</mo><mn>12</mn></math></span> (todo número a la 1 es él mismo)`,
+      `<strong>Paso 2:</strong> Resolvemos lo de adentro de la raíz. 5 + 4 = 9`,
+      `<strong>Paso 3:</strong> Resolvemos la raíz. <span class="math-inline"><math><msqrt><mn>9</mn></msqrt><mo>=</mo><mn>3</mn></math></span>`,
+      `<strong>Paso 4:</strong> Queda 12 − 3 + 1 = <strong>10</strong>`
+    ]
+  },
+  {
+    // (8−5)² + 2 · 4 − √16
+    q: `<math><msup><mrow><mo>(</mo><mn>8</mn><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>·</mo><mn>4</mn><mo>−</mo><msqrt><mn>16</mn></msqrt></math>`,
+    a: 13,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos el paréntesis. (8−5) = 3`,
+      `<strong>Paso 2:</strong> Resolvemos la potencia. 3² = 9`,
+      `<strong>Paso 3:</strong> Resolvemos la raíz. <span class="math-inline"><math><msqrt><mn>16</mn></msqrt><mo>=</mo><mn>4</mn></math></span>`,
+      `<strong>Paso 4:</strong> Resolvemos la multiplicación. 2 · 4 = 8`,
+      `<strong>Paso 5:</strong> Queda 9 + 8 − 4 = <strong>13</strong>`
+    ]
+  },
+  {
+    // ∛8 · 5 + 1² − 4
+    q: `<math><mroot><mn>8</mn><mn>3</mn></mroot><mo>·</mo><mn>5</mn><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup><mo>−</mo><mn>4</mn></math>`,
+    a: 7,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos la raíz cúbica. <span class="math-inline"><math><mroot><mn>8</mn><mn>3</mn></mroot><mo>=</mo><mn>2</mn></math></span> (porque 2 × 2 × 2 = 8)`,
+      `<strong>Paso 2:</strong> Resolvemos la potencia. 1² = 1`,
+      `<strong>Paso 3:</strong> Resolvemos la multiplicación. 2 · 5 = 10`,
+      `<strong>Paso 4:</strong> Queda 10 + 1 − 4 = <strong>7</strong>`
+    ]
+  },
+  {
+    // 2⁴ − √(13+3) + 2
+    q: `<math><msup><mn>2</mn><mn>4</mn></msup><mo>−</mo><msqrt><mrow><mn>13</mn><mo>+</mo><mn>3</mn></mrow></msqrt><mo>+</mo><mn>2</mn></math>`,
+    a: 14,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos la potencia. <span class="math-inline"><math><msup><mn>2</mn><mn>4</mn></msup><mo>=</mo><mn>16</mn></math></span> (2 · 2 · 2 · 2 = 16)`,
+      `<strong>Paso 2:</strong> Resolvemos lo de adentro de la raíz. 13 + 3 = 16`,
+      `<strong>Paso 3:</strong> Resolvemos la raíz. <span class="math-inline"><math><msqrt><mn>16</mn></msqrt><mo>=</mo><mn>4</mn></math></span>`,
+      `<strong>Paso 4:</strong> Queda 16 − 4 + 2 = <strong>14</strong>`
+    ]
+  },
+  {
+    // (15+2)⁰ + √49 − 2 · 3
+    q: `<math><msup><mrow><mo>(</mo><mn>15</mn><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mn>0</mn></msup><mo>+</mo><msqrt><mn>49</mn></msqrt><mo>−</mo><mn>2</mn><mo>·</mo><mn>3</mn></math>`,
+    a: 2,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos el paréntesis. (15+2) = 17`,
+      `<strong>Paso 2:</strong> Resolvemos la potencia. <span class="math-inline"><math><msup><mn>17</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></math></span> (¡cualquier número a la 0 da 1, sin importar cuán grande sea!)`,
+      `<strong>Paso 3:</strong> Resolvemos la raíz. <span class="math-inline"><math><msqrt><mn>49</mn></msqrt><mo>=</mo><mn>7</mn></math></span>`,
+      `<strong>Paso 4:</strong> Resolvemos la multiplicación. 2 · 3 = 6`,
+      `<strong>Paso 5:</strong> Queda 1 + 7 − 6 = <strong>2</strong>`
+    ]
+  },
+  {
+    // (1+1)³ − √4 + 4
+    q: `<math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>3</mn></msup><mo>−</mo><msqrt><mn>4</mn></msqrt><mo>+</mo><mn>4</mn></math>`,
+    a: 10,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos el paréntesis. (1+1) = 2`,
+      `<strong>Paso 2:</strong> Resolvemos la potencia. <span class="math-inline"><math><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></math></span> (2 · 2 · 2 = 8)`,
+      `<strong>Paso 3:</strong> Resolvemos la raíz. <span class="math-inline"><math><msqrt><mn>4</mn></msqrt><mo>=</mo><mn>2</mn></math></span>`,
+      `<strong>Paso 4:</strong> Queda 8 − 2 + 4 = <strong>10</strong>`
+    ]
+  },
+  {
+    // √81 − (5−3)² + 2
+    q: `<math><msqrt><mn>81</mn></msqrt><mo>−</mo><msup><mrow><mo>(</mo><mn>5</mn><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn></math>`,
+    a: 7,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos la raíz. <span class="math-inline"><math><msqrt><mn>81</mn></msqrt><mo>=</mo><mn>9</mn></math></span> (porque 9 × 9 = 81)`,
+      `<strong>Paso 2:</strong> Resolvemos el paréntesis. (5−3) = 2`,
+      `<strong>Paso 3:</strong> Resolvemos la potencia. 2² = 4`,
+      `<strong>Paso 4:</strong> Queda 9 − 4 + 2 = <strong>7</strong>`
+    ]
+  },
+  {
+    // 3² + ∛(20+7) − 2 · 4
+    q: `<math><msup><mn>3</mn><mn>2</mn></msup><mo>+</mo><mroot><mrow><mo>(</mo><mn>20</mn><mo>+</mo><mn>7</mn><mo>)</mo></mrow><mn>3</mn></mroot><mo>−</mo><mn>2</mn><mo>·</mo><mn>4</mn></math>`,
+    a: 4,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos la potencia. 3² = 9`,
+      `<strong>Paso 2:</strong> Resolvemos el paréntesis dentro de la raíz. (20+7) = 27`,
+      `<strong>Paso 3:</strong> Resolvemos la raíz cúbica. <span class="math-inline"><math><mroot><mn>27</mn><mn>3</mn></mroot><mo>=</mo><mn>3</mn></math></span> (porque 3 × 3 × 3 = 27)`,
+      `<strong>Paso 4:</strong> Resolvemos la multiplicación. 2 · 4 = 8`,
+      `<strong>Paso 5:</strong> Queda 9 + 3 − 8 = <strong>4</strong>`
+    ]
+  },
+  {
+    // √(2·8) + 2² − 3
+    q: `<math><msqrt><mrow><mn>2</mn><mo>·</mo><mn>8</mn></mrow></msqrt><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo>−</mo><mn>3</mn></math>`,
+    a: 5,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos lo de adentro de la raíz. 2 · 8 = 16`,
+      `<strong>Paso 2:</strong> Resolvemos la raíz. <span class="math-inline"><math><msqrt><mn>16</mn></msqrt><mo>=</mo><mn>4</mn></math></span>`,
+      `<strong>Paso 3:</strong> Resolvemos la potencia. 2² = 4`,
+      `<strong>Paso 4:</strong> Queda 4 + 4 − 3 = <strong>5</strong>`
+    ]
+  },
+  {
+    // (2+1)² + √16 · 2 − 10
+    q: `<math><msup><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msqrt><mn>16</mn></msqrt><mo>·</mo><mn>2</mn><mo>−</mo><mn>10</mn></math>`,
+    a: 7,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos el paréntesis. (2+1) = 3`,
+      `<strong>Paso 2:</strong> Resolvemos la potencia. 3² = 9`,
+      `<strong>Paso 3:</strong> Resolvemos la raíz. <span class="math-inline"><math><msqrt><mn>16</mn></msqrt><mo>=</mo><mn>4</mn></math></span>`,
+      `<strong>Paso 4:</strong> Resolvemos la multiplicación (¡antes que la suma!). 4 · 2 = 8`,
+      `<strong>Paso 5:</strong> Queda 9 + 8 − 10 = <strong>7</strong>`
+    ]
+  },
+  {
+    // 5² − ∛8 · 4 + 1
+    q: `<math><msup><mn>5</mn><mn>2</mn></msup><mo>−</mo><mroot><mn>8</mn><mn>3</mn></mroot><mo>·</mo><mn>4</mn><mo>+</mo><mn>1</mn></math>`,
+    a: 18,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos la potencia. 5² = 25`,
+      `<strong>Paso 2:</strong> Resolvemos la raíz cúbica. <span class="math-inline"><math><mroot><mn>8</mn><mn>3</mn></mroot><mo>=</mo><mn>2</mn></math></span>`,
+      `<strong>Paso 3:</strong> Resolvemos la multiplicación (¡antes que la resta!). 2 · 4 = 8`,
+      `<strong>Paso 4:</strong> Queda 25 − 8 + 1 = <strong>18</strong>`
+    ]
+  },
+  {
+    // √(11+5) + 6¹ − 5
+    q: `<math><msqrt><mrow><mn>11</mn><mo>+</mo><mn>5</mn></mrow></msqrt><mo>+</mo><msup><mn>6</mn><mn>1</mn></msup><mo>−</mo><mn>5</mn></math>`,
+    a: 5,
+    sol: [
+      `<strong>Paso 1:</strong> Resolvemos lo de adentro de la raíz. 11 + 5 = 16`,
+      `<strong>Paso 2:</strong> Resolvemos la raíz. <span class="math-inline"><math><msqrt><mn>16</mn></msqrt><mo>=</mo><mn>4</mn></math></span>`,
+      `<strong>Paso 3:</strong> Resolvemos la potencia. <span class="math-inline"><math><msup><mn>6</mn><mn>1</mn></msup><mo>=</mo><mn>6</mn></math></span>`,
+      `<strong>Paso 4:</strong> Queda 4 + 6 − 5 = <strong>5</strong>`
+    ]
+  }
+];
+
+// ============================================
+// RENDERIZADO
+// ============================================
+
+const respondidos = new Set();
+
+function renderExercises() {
+  const container = document.getElementById('ejercicios-list');
+  ejercicios.forEach((ex, i) => {
+    const id = `e-${i}`;
+    const div = document.createElement('div');
+    div.className = 'exercise';
+    div.innerHTML = `
+      <span class="ex-number">${String(i + 1).padStart(2, '0')}.</span>
+      <span class="ex-question">${ex.q} <math><mo>=</mo></math></span>
+      <input type="text" class="ex-input" id="input-${id}" placeholder="?" autocomplete="off" inputmode="numeric">
+      <button class="ex-btn check" onclick="checkAnswer('${id}', ${ex.a})">Verificar</button>
+      <button class="ex-btn solution" onclick="showSolution('${id}', ${i})">Ver solución</button>
+      <div class="feedback" id="feedback-${id}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+renderExercises();
+
+function updateProgress() {
+  document.getElementById('correct-count').textContent = respondidos.size;
+  const enc = document.getElementById('encouragement');
+  const n = respondidos.size;
+  if (n === 0) enc.textContent = '¡Empezá cuando quieras! 💪';
+  else if (n < 5) enc.textContent = '¡Vas bien, seguí así! 🚀';
+  else if (n < 10) enc.textContent = '¡Excelente progreso! ⭐';
+  else if (n < 15) enc.textContent = '¡Sos un crack! 🔥';
+  else if (n < 20) enc.textContent = '¡Casi terminás todo! 🏆';
+  else enc.textContent = '¡COMPLETASTE LOS 20! 🎉🎉🎉';
+}
+
+function checkAnswer(id, correct) {
+  const input = document.getElementById(`input-${id}`);
+  const feedback = document.getElementById(`feedback-${id}`);
+  const userAnswer = input.value.trim();
+
+  if (userAnswer === '') {
+    feedback.className = 'feedback show incorrect';
+    feedback.innerHTML = `
+      <div class="feedback-title">✏️ Escribí tu respuesta</div>
+      <div class="feedback-body">Primero anotá lo que pensás que es el resultado y después tocá "Verificar".</div>
+    `;
+    return;
+  }
+
+  const num = Number(userAnswer.replace(',', '.'));
+
+  if (isNaN(num)) {
+    feedback.className = 'feedback show incorrect';
+    feedback.innerHTML = `
+      <div class="feedback-title">🤔 Eso no parece un número</div>
+      <div class="feedback-body">Escribí solo el número del resultado, sin letras ni símbolos.</div>
+    `;
+    return;
+  }
+
+  if (num === correct) {
+    feedback.className = 'feedback show correct';
+    feedback.innerHTML = `
+      <div class="feedback-title">✅ ¡Muy bien! Está correcto.</div>
+      <div class="feedback-body">El resultado es <strong>${correct}</strong>. ¡Seguí así!</div>
+    `;
+    respondidos.add(id);
+    updateProgress();
+  } else {
+    feedback.className = 'feedback show incorrect';
+    feedback.innerHTML = `
+      <div class="feedback-title">❌ No es correcto, probá de nuevo</div>
+      <div class="feedback-body">Tu respuesta fue <strong>${num}</strong>. Revisá el orden de las operaciones y si te traba, tocá "Ver solución".</div>
+    `;
+  }
+}
+
+function showSolution(id, index) {
+  const ex = ejercicios[index];
+  const feedback = document.getElementById(`feedback-${id}`);
+  const stepsHtml = ex.sol.map(s => `<div class="step">${s}</div>`).join('');
+  feedback.className = 'feedback show solution';
+  feedback.innerHTML = `
+    <div class="feedback-title">💡 Solución paso a paso</div>
+    <div class="feedback-body">
+      ${stepsHtml}
+      <div class="step" style="margin-top:0.75rem; font-size:1.05em; border-left-color: var(--accent);">
+        <strong>Resultado final: ${ex.a}</strong>
+      </div>
+    </div>
+  `;
+}
+
+// Enter para verificar
+document.querySelectorAll('.ex-input').forEach(input => {
+  input.addEventListener('keypress', e => {
+    if (e.key === 'Enter') {
+      const btn = input.parentElement.querySelector('.ex-btn.check');
+      btn.click();
+    }
+  });
+});
+</script>
+
+</body>
+</html>
