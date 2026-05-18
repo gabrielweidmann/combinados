@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>20 Operaciones Combinadas — Potencias y Raíces</title>
+<title>Ejercicios para Maki — Potencias y Raíces</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=STIX+Two+Math&family=STIX+Two+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,6 +23,8 @@
     --border: #1a1814;
     --shadow: 6px 6px 0 var(--ink);
     --shadow-sm: 3px 3px 0 var(--ink);
+    --roblox: #393b3d;
+    --roblox-accent: #00a2ff;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,28 +43,146 @@
 
   .container { max-width: 980px; margin: 0 auto; }
 
+  /* ===== HEADER PERSONALIZADO ===== */
   header {
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
     padding: 2rem 1rem;
   }
 
+  .greeting {
+    font-family: 'STIX Two Text', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
   h1 {
-    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
     font-weight: 800;
     line-height: 1.05;
     letter-spacing: -0.02em;
   }
 
-  h1 em { font-style: italic; color: var(--accent); }
+  h1 .name {
+    font-style: italic;
+    color: var(--accent);
+    position: relative;
+  }
+
+  h1 .name::after {
+    content: "★";
+    position: absolute;
+    top: -0.3em;
+    right: -0.6em;
+    font-size: 0.4em;
+    color: var(--accent);
+  }
 
   .subtitle {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     color: var(--ink-soft);
-    margin-top: 0.75rem;
+    margin-top: 1rem;
     font-style: italic;
   }
 
+  .signed-by {
+    margin-top: 1.5rem;
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    font-family: 'STIX Two Text', serif;
+    font-size: 0.9rem;
+    transform: rotate(-1.5deg);
+  }
+
+  .signed-by strong { color: var(--accent); }
+
+  /* ===== TARJETA PERSONAL ===== */
+  .player-card {
+    background: var(--roblox);
+    color: white;
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: center;
+    border-radius: 6px;
+  }
+
+  .player-avatar {
+    width: 70px;
+    height: 70px;
+    background: var(--roblox-accent);
+    border: 3px solid white;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'STIX Two Text', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.3);
+  }
+
+  .player-info {
+    font-family: 'STIX Two Text', serif;
+  }
+
+  .player-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--roblox-accent);
+    font-weight: 700;
+  }
+
+  .player-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-top: 0.2rem;
+  }
+
+  .player-stats {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    margin-top: 0.3rem;
+  }
+
+  .player-stats span {
+    color: var(--roblox-accent);
+    font-weight: 600;
+  }
+
+  .player-level {
+    text-align: right;
+    font-family: 'STIX Two Text', serif;
+  }
+
+  .player-level small {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .player-level strong {
+    font-size: 2rem;
+    color: var(--roblox-accent);
+    line-height: 1;
+  }
+
+  /* ===== SECCIONES ===== */
   .section {
     background: var(--paper);
     border: 2.5px solid var(--border);
@@ -116,7 +236,6 @@
     margin: 0.25rem 0;
   }
 
-  /* MathML — uso de STIX Two Math */
   math {
     font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', serif;
     font-size: 1.1em;
@@ -130,10 +249,9 @@
     font-family: 'STIX Two Math', 'Cambria Math', serif;
   }
 
-  .legend .math-inline math {
-    font-size: 1em;
-  }
+  .legend .math-inline math { font-size: 1em; }
 
+  /* ===== EJERCICIOS ===== */
   .exercise {
     background: var(--bg);
     border: 2px solid var(--border);
@@ -144,11 +262,34 @@
     gap: 1rem;
     align-items: center;
     transition: transform 0.15s ease;
+    position: relative;
   }
 
   .exercise:hover {
     transform: translate(-2px, -2px);
     box-shadow: var(--shadow-sm);
+  }
+
+  .exercise.has-story {
+    padding-top: 2.5rem;
+  }
+
+  .ex-story {
+    position: absolute;
+    top: 0.6rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    font-family: 'STIX Two Text', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+
+  .ex-story::before {
+    content: "✦ ";
+    color: var(--accent);
+    font-style: normal;
   }
 
   .ex-number {
@@ -166,9 +307,7 @@
     line-height: 1.4;
   }
 
-  .ex-question math {
-    font-size: 1em;
-  }
+  .ex-question math { font-size: 1em; }
 
   .ex-input {
     font-family: 'STIX Two Text', serif;
@@ -270,6 +409,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
   .progress strong {
@@ -277,13 +418,41 @@
     color: var(--accent);
   }
 
+  .achievement {
+    background: var(--accent);
+    color: white;
+    border: 2px solid var(--ink);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    font-family: 'STIX Two Text', serif;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    display: none;
+    animation: pop 0.5s ease;
+  }
+
+  .achievement.show { display: block; }
+
+  @keyframes pop {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
   footer {
     text-align: center;
     margin-top: 3rem;
     color: var(--ink-soft);
     font-style: italic;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
+    padding: 1.5rem;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-sm);
   }
+
+  footer .heart { color: var(--accent); font-style: normal; }
 
   @media (max-width: 720px) {
     .exercise {
@@ -295,13 +464,30 @@
         "check sol";
       gap: 0.6rem;
     }
+    .exercise.has-story {
+      padding-top: 3.5rem;
+    }
+    .ex-story {
+      position: absolute;
+      top: 0.6rem;
+    }
     .ex-number { grid-area: num; }
     .ex-question { grid-area: q; font-size: 1.4rem; }
     .ex-input { grid-area: input; width: 100%; }
     .ex-btn.check { grid-area: check; }
     .ex-btn.solution { grid-area: sol; }
     .section { padding: 1.25rem; }
-    h1 { font-size: 1.8rem; }
+    h1 { font-size: 1.9rem; }
+    .player-card {
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+    }
+    .player-level {
+      grid-column: 1 / -1;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 0.75rem;
+    }
   }
 </style>
 </head>
@@ -310,12 +496,32 @@
 <div class="container">
 
   <header>
-    <h1>20 ejercicios <em>combinados</em><br>de potencias y raíces</h1>
-    <p class="subtitle">Tres términos por ejercicio. Resolvé respetando el orden de las operaciones.</p>
+    <div class="greeting">★ Misión matemática ★</div>
+    <h1>¡Dale, <span class="name">Maki</span>!<br>A romper estos ejercicios</h1>
+    <p class="subtitle">20 operaciones combinadas de potencias y raíces.<br>Tres términos cada una. ¡Vos podés con todos!</p>
+    <div class="signed-by">
+      Preparado por <strong>Gabriel</strong> y <strong>Delfi</strong> 💛 para Augusti (Maki), 12 años
+    </div>
   </header>
 
+  <!-- Tarjeta estilo "jugador" -->
+  <div class="player-card">
+    <div class="player-avatar">M</div>
+    <div class="player-info">
+      <div class="player-tag">Player</div>
+      <div class="player-name">Maki_12</div>
+      <div class="player-stats">
+        Clase: <span>Matemático</span> · Power-up: <span>Roblox skills</span> · Squad: <span>Delfi, Gabri & Emi</span>
+      </div>
+    </div>
+    <div class="player-level">
+      <small>Nivel</small>
+      <strong id="player-level">1</strong>
+    </div>
+  </div>
+
   <div class="legend">
-    <strong>Recordá el orden de las operaciones:</strong>
+    <strong>Recordá el orden de las operaciones (como un combo en Roblox):</strong>
     <ol>
       <li>Primero lo que está entre <strong>paréntesis</strong>.</li>
       <li>Después <strong>potencias y raíces</strong>.</li>
@@ -323,7 +529,7 @@
       <li>Por último <strong>sumas y restas</strong> (+, −).</li>
     </ol>
     <p style="margin-top:0.75rem;">
-      <strong>Atención:</strong> mirá bien hasta dónde llega cada raíz o potencia. Una raíz puede afectar
+      <strong>Atención, Maki:</strong> mirá bien hasta dónde llega cada raíz o potencia. Una raíz puede afectar
       solo un número (<span class="math-inline"><math><msqrt><mn>9</mn></msqrt></math></span>)
       o toda una expresión (<span class="math-inline"><math><msqrt><mrow><mn>10</mn><mo>+</mo><mn>6</mn></mrow></msqrt></math></span>).
     </p>
@@ -331,8 +537,10 @@
 
   <div class="progress">
     <span>Progreso: <strong id="correct-count">0</strong> / 20 correctos</span>
-    <span id="encouragement">¡Empezá cuando quieras! 💪</span>
+    <span id="encouragement">¡Empezá cuando quieras, Maki! 💪</span>
   </div>
+
+  <div class="achievement" id="achievement"></div>
 
   <section class="section">
     <div class="section-header">
@@ -343,19 +551,23 @@
   </section>
 
   <footer>
-    ✦ Cada error te enseña algo nuevo. ¡Seguí practicando! ✦
+    ✦ Cada error es XP que se suma para el próximo nivel, Maki. <br>
+    ¡Vos podés con todos! <span class="heart">♥</span> <em>Delfi, Gabri y Emi</em>
   </footer>
 
 </div>
 
 <script>
 // ============================================
-// 20 EJERCICIOS COMBINADOS — MathML nativo
+// 20 EJERCICIOS PERSONALIZADOS PARA MAKI
+// Cada uno tiene una mini-historia opcional (story) con
+// referencias a Roblox o a su familia. Las matemáticas son
+// idénticas al ejercicio original.
 // ============================================
 
 const ejercicios = [
   {
-    // (2+3)² − √16 + 5
+    story: "Maki entra a un servidor con (2+3) jugadores en cada equipo, al cuadrado.",
     q: `<math><msup><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><msqrt><mn>16</mn></msqrt><mo>+</mo><mn>5</mn></math>`,
     a: 26,
     sol: [
@@ -366,7 +578,7 @@ const ejercicios = [
     ]
   },
   {
-    // 2³ + √9 · 2 − 5
+    story: "El avatar de Maki tiene 2³ Robux de bonus, más √9 multiplicado por 2 monedas, menos 5 que perdió.",
     q: `<math><msup><mn>2</mn><mn>3</mn></msup><mo>+</mo><msqrt><mn>9</mn></msqrt><mo>·</mo><mn>2</mn><mo>−</mo><mn>5</mn></math>`,
     a: 9,
     sol: [
@@ -377,7 +589,7 @@ const ejercicios = [
     ]
   },
   {
-    // ∛(2+6) · 3 + 2² − 4
+    story: null,
     q: `<math><mroot><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mn>6</mn><mo>)</mo></mrow><mn>3</mn></mroot><mo>·</mo><mn>3</mn><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo>−</mo><mn>4</mn></math>`,
     a: 6,
     sol: [
@@ -389,7 +601,7 @@ const ejercicios = [
     ]
   },
   {
-    // 7⁰ + √25 · 3 + 4
+    story: "Emilia hace una racha de 7⁰ victorias en Roblox, suma √25 partidas ganadas por 3, más 4 que le regaló Maki.",
     q: `<math><msup><mn>7</mn><mn>0</mn></msup><mo>+</mo><msqrt><mn>25</mn></msqrt><mo>·</mo><mn>3</mn><mo>+</mo><mn>4</mn></math>`,
     a: 20,
     sol: [
@@ -400,7 +612,7 @@ const ejercicios = [
     ]
   },
   {
-    // 3² · 2 − √36 + 1
+    story: null,
     q: `<math><msup><mn>3</mn><mn>2</mn></msup><mo>·</mo><mn>2</mn><mo>−</mo><msqrt><mn>36</mn></msqrt><mo>+</mo><mn>1</mn></math>`,
     a: 13,
     sol: [
@@ -411,7 +623,7 @@ const ejercicios = [
     ]
   },
   {
-    // √(10+6) + 2 · 3 − 4
+    story: "En Adopt Me, Maki junta (10+6) mascotas, las divide por la raíz, y le pasa 2·3 a Emi (¡no se olvida nunca!).",
     q: `<math><msqrt><mrow><mn>10</mn><mo>+</mo><mn>6</mn></mrow></msqrt><mo>+</mo><mn>2</mn><mo>·</mo><mn>3</mn><mo>−</mo><mn>4</mn></math>`,
     a: 6,
     sol: [
@@ -422,18 +634,18 @@ const ejercicios = [
     ]
   },
   {
-    // (1+2)² − ∛27 + 6
+    story: null,
     q: `<math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mroot><mn>27</mn><mn>3</mn></mroot><mo>+</mo><mn>6</mn></math>`,
     a: 12,
     sol: [
       `<strong>Paso 1:</strong> Resolvemos el paréntesis. (1+2) = 3`,
       `<strong>Paso 2:</strong> Resolvemos la potencia. 3² = 9`,
       `<strong>Paso 3:</strong> Resolvemos la raíz cúbica. <span class="math-inline"><math><mroot><mn>27</mn><mn>3</mn></mroot><mo>=</mo><mn>3</mn></math></span> (porque 3 × 3 × 3 = 27)`,
-      `<strong>Paso 4:</strong> Queda 9 − 3 + 6 = <strong>12</strong>`
+      `<strong>Paso 4:</strong> Queda 9 − 3 + 6 = <strong>12</strong></code>`
     ]
   },
   {
-    // 4² − √4 · 3 + 2
+    story: "Maki construye una casa en Roblox de 4² bloques, le saca √4 paredes y suma 2 ventanas.",
     q: `<math><msup><mn>4</mn><mn>2</mn></msup><mo>−</mo><msqrt><mn>4</mn></msqrt><mo>·</mo><mn>3</mn><mo>+</mo><mn>2</mn></math>`,
     a: 12,
     sol: [
@@ -444,7 +656,7 @@ const ejercicios = [
     ]
   },
   {
-    // 12¹ − √(5+4) + 1
+    story: null,
     q: `<math><msup><mn>12</mn><mn>1</mn></msup><mo>−</mo><msqrt><mrow><mn>5</mn><mo>+</mo><mn>4</mn></mrow></msqrt><mo>+</mo><mn>1</mn></math>`,
     a: 10,
     sol: [
@@ -455,7 +667,7 @@ const ejercicios = [
     ]
   },
   {
-    // (8−5)² + 2 · 4 − √16
+    story: "Quedan (8−5) vidas en el mapa, al cuadrado. Sumá 2 power-ups por 4 cofres y restá √16 enemigos.",
     q: `<math><msup><mrow><mo>(</mo><mn>8</mn><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>·</mo><mn>4</mn><mo>−</mo><msqrt><mn>16</mn></msqrt></math>`,
     a: 13,
     sol: [
@@ -467,7 +679,7 @@ const ejercicios = [
     ]
   },
   {
-    // ∛8 · 5 + 1² − 4
+    story: null,
     q: `<math><mroot><mn>8</mn><mn>3</mn></mroot><mo>·</mo><mn>5</mn><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup><mo>−</mo><mn>4</mn></math>`,
     a: 7,
     sol: [
@@ -478,7 +690,7 @@ const ejercicios = [
     ]
   },
   {
-    // 2⁴ − √(13+3) + 2
+    story: "El skin nuevo de Roblox costó 2⁴ Robux. A Maki le regalaron √(13+3), más 2 de propina.",
     q: `<math><msup><mn>2</mn><mn>4</mn></msup><mo>−</mo><msqrt><mrow><mn>13</mn><mo>+</mo><mn>3</mn></mrow></msqrt><mo>+</mo><mn>2</mn></math>`,
     a: 14,
     sol: [
@@ -489,7 +701,7 @@ const ejercicios = [
     ]
   },
   {
-    // (15+2)⁰ + √49 − 2 · 3
+    story: null,
     q: `<math><msup><mrow><mo>(</mo><mn>15</mn><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mn>0</mn></msup><mo>+</mo><msqrt><mn>49</mn></msqrt><mo>−</mo><mn>2</mn><mo>·</mo><mn>3</mn></math>`,
     a: 2,
     sol: [
@@ -501,7 +713,7 @@ const ejercicios = [
     ]
   },
   {
-    // (1+1)³ − √4 + 4
+    story: "En Tower of Hell, Maki sube (1+1) pisos al cubo, le restan √4 obstáculos y suma 4 saltos.",
     q: `<math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>3</mn></msup><mo>−</mo><msqrt><mn>4</mn></msqrt><mo>+</mo><mn>4</mn></math>`,
     a: 10,
     sol: [
@@ -512,7 +724,7 @@ const ejercicios = [
     ]
   },
   {
-    // √81 − (5−3)² + 2
+    story: null,
     q: `<math><msqrt><mn>81</mn></msqrt><mo>−</mo><msup><mrow><mo>(</mo><mn>5</mn><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn></math>`,
     a: 7,
     sol: [
@@ -523,7 +735,7 @@ const ejercicios = [
     ]
   },
   {
-    // 3² + ∛(20+7) − 2 · 4
+    story: "Gabriel arma un cofre con 3² premios, ∛(20+7) sorpresas y le saca 2·4 que se reparten Maki y Emi.",
     q: `<math><msup><mn>3</mn><mn>2</mn></msup><mo>+</mo><mroot><mrow><mo>(</mo><mn>20</mn><mo>+</mo><mn>7</mn><mo>)</mo></mrow><mn>3</mn></mroot><mo>−</mo><mn>2</mn><mo>·</mo><mn>4</mn></math>`,
     a: 4,
     sol: [
@@ -535,7 +747,7 @@ const ejercicios = [
     ]
   },
   {
-    // √(2·8) + 2² − 3
+    story: null,
     q: `<math><msqrt><mrow><mn>2</mn><mo>·</mo><mn>8</mn></mrow></msqrt><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo>−</mo><mn>3</mn></math>`,
     a: 5,
     sol: [
@@ -546,7 +758,7 @@ const ejercicios = [
     ]
   },
   {
-    // (2+1)² + √16 · 2 − 10
+    story: "Delfi le da a Maki (2+1)² besos antes de ir al cole, √16 abrazos por 2, y le resta los 10 minutos que se queda colgado.",
     q: `<math><msup><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msqrt><mn>16</mn></msqrt><mo>·</mo><mn>2</mn><mo>−</mo><mn>10</mn></math>`,
     a: 7,
     sol: [
@@ -558,7 +770,7 @@ const ejercicios = [
     ]
   },
   {
-    // 5² − ∛8 · 4 + 1
+    story: null,
     q: `<math><msup><mn>5</mn><mn>2</mn></msup><mo>−</mo><mroot><mn>8</mn><mn>3</mn></mroot><mo>·</mo><mn>4</mn><mo>+</mo><mn>1</mn></math>`,
     a: 18,
     sol: [
@@ -569,7 +781,7 @@ const ejercicios = [
     ]
   },
   {
-    // √(11+5) + 6¹ − 5
+    story: "Último nivel, Maki. √(11+5) coins, 6¹ vidas extra, menos 5 que gastaste. ¡A romperla!",
     q: `<math><msqrt><mrow><mn>11</mn><mo>+</mo><mn>5</mn></mrow></msqrt><mo>+</mo><msup><mn>6</mn><mn>1</mn></msup><mo>−</mo><mn>5</mn></math>`,
     a: 5,
     sol: [
@@ -586,14 +798,17 @@ const ejercicios = [
 // ============================================
 
 const respondidos = new Set();
+const logrosObtenidos = new Set();
 
 function renderExercises() {
   const container = document.getElementById('ejercicios-list');
   ejercicios.forEach((ex, i) => {
     const id = `e-${i}`;
     const div = document.createElement('div');
-    div.className = 'exercise';
+    div.className = 'exercise' + (ex.story ? ' has-story' : '');
+    const storyHtml = ex.story ? `<div class="ex-story">${ex.story}</div>` : '';
     div.innerHTML = `
+      ${storyHtml}
       <span class="ex-number">${String(i + 1).padStart(2, '0')}.</span>
       <span class="ex-question">${ex.q} <math><mo>=</mo></math></span>
       <input type="text" class="ex-input" id="input-${id}" placeholder="?" autocomplete="off" inputmode="numeric">
@@ -607,16 +822,50 @@ function renderExercises() {
 
 renderExercises();
 
+// Mensajes personalizados para Maki
+function getEncouragement(n) {
+  if (n === 0) return '¡Empezá cuando quieras, Maki! 💪';
+  if (n < 3) return '¡Buen inicio, Maki! 🚀';
+  if (n < 5) return '¡Vas calentando motores! 🔥';
+  if (n < 8) return '¡Sigue así, Maki está on fire! ⚡';
+  if (n < 12) return '¡Mitad de camino, sos un capo! ⭐';
+  if (n < 16) return '¡Maki imparable! 🏆';
+  if (n < 20) return '¡Casi terminás, falta poco! 👑';
+  return '¡COMPLETASTE TODO, MAKI! 🎉👑🎮';
+}
+
+function getLevel(n) {
+  // 1 nivel cada 4 ejercicios correctos
+  return Math.min(5, Math.floor(n / 4) + 1);
+}
+
+function showAchievement(text) {
+  const ach = document.getElementById('achievement');
+  ach.textContent = text;
+  ach.classList.add('show');
+  setTimeout(() => ach.classList.remove('show'), 5000);
+}
+
+function checkAchievements(n) {
+  const milestones = {
+    1: '🏅 ¡Primer acierto, Maki! Estás encendido.',
+    5: '🥉 ¡5 correctos! Nivel 2 desbloqueado.',
+    10: '🥈 ¡10 correctos, vas por la mitad! Nivel 3.',
+    15: '🥇 ¡15 correctos! Sos una máquina. Nivel 4.',
+    20: '👑 ¡TODOS COMPLETOS! Maki, sos el GOAT. Mostrale esto a Delfi y Gabri 💛'
+  };
+  if (milestones[n] && !logrosObtenidos.has(n)) {
+    logrosObtenidos.add(n);
+    showAchievement(milestones[n]);
+  }
+}
+
 function updateProgress() {
-  document.getElementById('correct-count').textContent = respondidos.size;
-  const enc = document.getElementById('encouragement');
   const n = respondidos.size;
-  if (n === 0) enc.textContent = '¡Empezá cuando quieras! 💪';
-  else if (n < 5) enc.textContent = '¡Vas bien, seguí así! 🚀';
-  else if (n < 10) enc.textContent = '¡Excelente progreso! ⭐';
-  else if (n < 15) enc.textContent = '¡Sos un crack! 🔥';
-  else if (n < 20) enc.textContent = '¡Casi terminás todo! 🏆';
-  else enc.textContent = '¡COMPLETASTE LOS 20! 🎉🎉🎉';
+  document.getElementById('correct-count').textContent = n;
+  document.getElementById('encouragement').textContent = getEncouragement(n);
+  document.getElementById('player-level').textContent = getLevel(n);
+  checkAchievements(n);
 }
 
 function checkAnswer(id, correct) {
@@ -627,7 +876,7 @@ function checkAnswer(id, correct) {
   if (userAnswer === '') {
     feedback.className = 'feedback show incorrect';
     feedback.innerHTML = `
-      <div class="feedback-title">✏️ Escribí tu respuesta</div>
+      <div class="feedback-title">✏️ Escribí tu respuesta, Maki</div>
       <div class="feedback-body">Primero anotá lo que pensás que es el resultado y después tocá "Verificar".</div>
     `;
     return;
@@ -647,7 +896,7 @@ function checkAnswer(id, correct) {
   if (num === correct) {
     feedback.className = 'feedback show correct';
     feedback.innerHTML = `
-      <div class="feedback-title">✅ ¡Muy bien! Está correcto.</div>
+      <div class="feedback-title">✅ ¡Crack, Maki! Está perfecto.</div>
       <div class="feedback-body">El resultado es <strong>${correct}</strong>. ¡Seguí así!</div>
     `;
     respondidos.add(id);
@@ -655,8 +904,8 @@ function checkAnswer(id, correct) {
   } else {
     feedback.className = 'feedback show incorrect';
     feedback.innerHTML = `
-      <div class="feedback-title">❌ No es correcto, probá de nuevo</div>
-      <div class="feedback-body">Tu respuesta fue <strong>${num}</strong>. Revisá el orden de las operaciones y si te traba, tocá "Ver solución".</div>
+      <div class="feedback-title">❌ Casi, Maki. Probá de nuevo.</div>
+      <div class="feedback-body">Tu respuesta fue <strong>${num}</strong>. Revisá el orden de las operaciones (paréntesis → potencia/raíz → × ÷ → + −) y si te traba, tocá "Ver solución".</div>
     `;
   }
 }
